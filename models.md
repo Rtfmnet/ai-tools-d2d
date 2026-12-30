@@ -6,10 +6,10 @@ Short, quota-friendly guide for choosing author and validator models across [AGE
 
 | Step | Author | Validator | Focus |
 | --- | --- | --- | --- |
-| **2. `REQUIREMENTS.md`** | Gemini Helium (High) | Gemini Neon (High) | Edge cases, testability, Non-Goals |
+| **2. `requirements.html`** | Gemini Helium (High) | Gemini Neon (High) | Edge cases, testability, Non-Goals |
 | **3. `ARCHITECTURE.md`** | Gemini Neon (High) | Gemini Carbon (High) | Stack/cost traps, data model, auth/token isolation, over-engineering |
 | **4. `PLAN.md`** | Gemini Helium (High) | Gemini Neon (Medium / High) | Slice order, verifiability |
-| **5. Execute slices** | Gemini Helium (Medium / High) | Tests first, then Gemini Neon (High)* | *Only on security/auth, `one_time` deletion, or public-API diffs |
+| **5. Execute slices** | Gemini Helium (Medium / High) | Tests first, then Gemini Neon (High)* | *Only on security/auth, list sync conflicts, or public-API diffs |
 
 ## Quick Rules
 

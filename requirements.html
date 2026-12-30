@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ai-tools-d2d — Requirements (MVP)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    line-height: 1.4; color: #1a1a1a; background: #f6f6f6;
+    margin: 0; padding: 20px; max-width: 1120px; margin-inline: auto;
+  }
+  h1 { font-size: 1.45rem; margin: 0 0 6px; }
+  h2 { font-size: 1.12rem; margin: 28px 0 10px; border-bottom: 2px solid #222; padding-bottom: 4px; }
+  h3 { font-size: 0.92rem; margin: 14px 0 6px; color: #333; }
+  a { color: #1d4ed8; }
+  .meta { font-size: 0.85rem; color: #555; margin-bottom: 14px; }
+  .card { background: #fff; border: 1px solid #d0d0d0; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+  .badge {
+    display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 1px 6px;
+    border-radius: 3px; border: 1px solid #444; text-transform: uppercase; vertical-align: middle; margin-left: 4px;
+  }
+  .b-mvp { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; }
+  .b-opt { background: #fff8e1; border-color: #b26a00; color: #7c4700; }
+  .b-later { background: #f1f5f9; border-color: #64748b; color: #334155; }
+  .b-tbd { background: #eff6ff; border-color: #1d4ed8; color: #1e3a8a; }
+
+  /* Flow diagrams */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  .node {
+    border: 1.5px solid #222; background: #fff; border-radius: 4px;
+    padding: 6px 10px; font-size: 0.8rem; min-width: 130px;
+  }
+  .node-hub { background: #efefef; font-weight: 600; border-width: 2px; text-align: center; }
+  .node-warn { background: #fff8e1; border-style: dashed; }
+  .node small { display: block; color: #555; font-weight: 400; font-size: 0.72rem; }
+  .arrow { font-weight: 700; font-size: 1rem; color: #333; padding: 0 2px; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+
+  /* Wireframes */
+  .wf-grid { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .wf-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .wf-label { font-size: 0.76rem; font-weight: 600; color: #444; }
+  .phone, .web {
+    border: 2px solid #222; background: #fff; border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden; font-size: 0.76rem;
+  }
+  .phone { width: 220px; min-height: 310px; }
+  .web { width: 420px; max-width: 100%; min-height: 240px; border-radius: 6px; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #ececec; border-bottom: 1.5px solid #222; padding: 5px 8px; font-weight: 600;
+  }
+  .tabs { display: flex; border-bottom: 1.5px solid #222; }
+  .tab { flex: 1; text-align: center; padding: 4px; font-size: 0.73rem; background: #f8f8f8; }
+  .tab.on { background: #fff; font-weight: 700; border-bottom: 2px solid #000; }
+  .pane { padding: 8px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .box { border: 1px dashed #666; padding: 6px; border-radius: 3px; background: #fafafa; }
+  .input { border: 1px solid #444; padding: 5px 6px; color: #666; background: #fff; border-radius: 3px; }
+  .row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .btn {
+    border: 1.5px solid #222; background: #fff; padding: 2px 7px;
+    border-radius: 3px; font-size: 0.72rem; font-weight: 600;
+  }
+  .btn-p { background: #222; color: #fff; }
+  .item-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e0e0; padding: 4px 2px; }
+  .toast { border: 1.5px solid #b26a00; background: #fff8e1; color: #7c4700; padding: 4px 6px; font-size: 0.7rem; border-radius: 3px; }
+  .two-pane { display: flex; flex: 1; min-height: 205px; }
+  .side { width: 38%; border-right: 1.5px solid #222; padding: 6px; background: #fafafa; display: flex; flex-direction: column; gap: 4px; }
+  .sel { background: #e2e8f0; font-weight: 700; padding: 3px 4px; border-radius: 2px; }
+  .live { font-size: 0.68rem; border: 1px solid #2e7d32; color: #1b5e20; background: #e8f5e9; padding: 1px 5px; border-radius: 10px; }
+  .note-strip { border: 1.5px dashed #b26a00; background: #fffdf5; padding: 6px 8px; border-radius: 4px; font-size: 0.75rem; width: 220px; }
+
+  /* Requirements table */
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: #fff; }
+  th, td { border: 1px solid #cfcfcf; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #ececec; font-size: 0.78rem; }
+  .id { font-family: ui-monospace, Consolas, monospace; font-weight: 700; white-space: nowrap; }
+  ul.tight { margin: 4px 0 0; padding-left: 18px; font-size: 0.84rem; }
+  ul.tight li { margin: 3px 0; }
+  .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  @media (max-width: 520px) { body { padding: 12px; } .web { width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>ai-tools-d2d — Requirements (MVP)</h1>
+<div class="meta">
+  <strong>Version:</strong> 1.0 &middot;
+  <strong>Status:</strong> Draft for review (single source of truth) &middot;
+  Context: <a href="./VISION.md">VISION.md</a> &middot;
+  Raw input (historical): <a href="./requirements.md">requirements.md</a> &middot;
+  Workflow: <a href="./AGENTS.md">AGENTS.md</a>
+  <br>
+  Legend:
+  <span class="badge b-mvp">MVP</span>
+  <span class="badge b-opt">Optional MVP</span>
+  <span class="badge b-later">Post-MVP</span>
+  <span class="badge b-tbd">TBD by Architect</span>
+</div>
+
+<!-- 1. DIAGRAMS -->
+<h2>1. Flows &amp; Boundaries</h2>
+
+<h3>A. Quick Info Transfer (<code>default</code> topic) &amp; API</h3>
+<div class="card flow">
+  <div class="col">
+    <div class="node">Android App <small>text / link / file</small></div>
+    <div class="node">OS Share Sheet <small>other app &rarr; our app</small></div>
+    <div class="node">PC Web <small>text / link / file</small></div>
+    <div class="node">External App / Game <small>API + write-only token</small></div>
+  </div>
+  <div class="arrow">&rarr;</div>
+  <div class="node node-hub">
+    <code>default</code> topic
+    <small>Latest item replaces previous</small>
+    <small>No history &middot; stays if unchanged</small>
+  </div>
+  <div class="arrow">&rarr;</div>
+  <div class="col">
+    <div class="node">PC Web <small>live update (no reload) &middot; Copy / Download</small></div>
+    <div class="node">Android App <small>Copy / Download / Share</small></div>
+    <div class="node node-warn">Android Push <span class="badge b-opt">Opt</span> <small>even when closed &rarr; tap opens item</small></div>
+    <div class="node">IDE / Antigravity <small>API read + personal access</small></div>
+  </div>
+</div>
+
+<div class="split">
+  <div class="card">
+    <h3 style="margin-top:0">B. Lists Sync &amp; Conflict Resolution (online only)</h3>
+    <div class="flow" style="margin-bottom:8px">
+      <div class="node" style="min-width:95px">Android</div>
+      <div class="arrow">&harr;</div>
+      <div class="node node-hub" style="min-width:110px">Shared Lists <small>flat, no hierarchy</small></div>
+      <div class="arrow">&harr;</div>
+      <div class="node" style="min-width:95px">PC Web</div>
+    </div>
+    <div class="flow">
+      <div class="node" style="flex:1;min-width:115px">Different lines <small>&rarr; Auto-merge silently</small></div>
+      <div class="node node-warn" style="flex:1;min-width:125px">Same line <small>&rarr; Last write wins + notify overwritten device</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">C. Access Control (2 Levels)</h3>
+    <div class="col">
+      <div class="node"><strong>Personal Access (me)</strong> <small>UI + API read/write on <code>default</code> topic &amp; lists</small></div>
+      <div class="node node-warn"><strong>Write-Only Token (apps/games)</strong> <small>API send to <code>default</code> topic only &mdash; cannot read or touch lists</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. WIREFRAMES -->
+<h2>2. Low-Fi UI Wireframes</h2>
+
+<h3>Android App &amp; OS Hooks <span style="font-weight:400;color:#555;font-size:0.78rem">(after simple personal unlock/login &mdash; <code>FR-10</code>)</span></h3>
+<div class="wf-grid">
+
+  <div class="wf-wrap">
+    <div class="wf-label">A1. Quick (<code>default</code> topic)</div>
+    <div class="phone">
+      <div class="bar"><span>ai-tools-d2d</span><span>[&vellip;]</span></div>
+      <div class="tabs"><div class="tab on">Quick</div><div class="tab">Lists</div></div>
+      <div class="pane">
+        <div class="wf-label">Latest item</div>
+        <div class="box">
+          Text / link preview...<br>
+          <span style="color:#555">or [file: note.png] <em>(both = FR-5 Opt)</em></span>
+          <div class="row" style="margin-top:6px">
+            <span class="btn">Copy</span>
+            <span class="btn">Download</span>
+            <span class="btn">Share</span>
+          </div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="wf-label">Send (replaces latest)</div>
+        <div class="input">Type text or paste link...</div>
+        <div class="row-between">
+          <span class="btn">Attach file</span>
+          <span class="btn btn-p">Send</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf-wrap">
+    <div class="wf-label">A2. OS Share &amp; Notification</div>
+    <div class="col" style="gap:10px">
+      <div class="note-strip" style="border-color:#222;background:#fff">
+        <strong>From any other app:</strong><br>
+        Tap <strong>Share</strong> &rarr; pick <strong>ai-tools-d2d</strong><br>
+        <span style="color:#555">&rarr; sends link/text/file to <code>default</code></span>
+      </div>
+      <div class="note-strip">
+        <strong>Notification</strong> <span class="badge b-opt">Opt</span><br>
+        &ldquo;New item in Quick&rdquo;<br>
+        <span style="color:#555">Tap &rarr; opens A1 with Copy / Download / Share</span>
+      </div>
+      <div class="note-strip" style="border-color:#64748b;background:#f8fafc">
+        <strong>External app / game:</strong><br>
+        Tap <strong>Send</strong> &rarr; calls API (write-only token) &rarr; lands in <code>default</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf-wrap">
+    <div class="wf-label">A3. Lists (flat, no hierarchy)</div>
+    <div class="phone">
+      <div class="bar"><span>ai-tools-d2d</span><span class="btn btn-p">+ List</span></div>
+      <div class="tabs"><div class="tab">Quick</div><div class="tab on">Lists</div></div>
+      <div class="pane">
+        <div class="item-row"><strong>Shopping</strong><span>[&hellip;]</span></div>
+        <div class="item-row"><strong>Ideas</strong><span>[&hellip;]</span></div>
+        <div class="item-row"><strong>Weekend tasks</strong><span>[&hellip;]</span></div>
+        <div style="color:#666;font-size:0.7rem;margin-top:4px">[&hellip;] = Rename / Delete</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf-wrap">
+    <div class="wf-label">A4. Inside a List</div>
+    <div class="phone">
+      <div class="bar"><span>&larr; Shopping</span><span>[&hellip;]</span></div>
+      <div class="pane">
+        <div class="toast">Updated from another device &mdash; your line edit was replaced.</div>
+        <div class="item-row"><span>[x] Milk</span><span>[&times;]</span></div>
+        <div class="item-row"><span>[ ] Bread</span><span>[&times;]</span></div>
+        <div class="item-row"><span>Plain note line</span><span>[&times;]</span></div>
+        <div style="flex:1"></div>
+        <div class="row">
+          <div class="input" style="flex:1">+ Add line...</div>
+          <span class="btn">[ ]</span>
+        </div>
+        <div style="color:#666;font-size:0.68rem">Toggle checkbox on/off per line &middot; tap line to edit</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h3>PC Web (Standard Browser, Works on Corporate PC)</h3>
+<div class="wf-grid">
+
+  <div class="wf-wrap">
+    <div class="wf-label">W1. Quick (<code>default</code> topic)</div>
+    <div class="web">
+      <div class="bar">
+        <span>ai-tools-d2d &nbsp; <span class="btn btn-p">Quick</span> <span class="btn">Lists</span></span>
+        <span class="live">&bull; Live</span>
+      </div>
+      <div class="pane">
+        <div class="wf-label">Latest item (updates automatically, no reload)</div>
+        <div class="box">
+          Text / link preview... &nbsp; <span style="color:#555">or [file: report.pdf] <em>(both = FR-5 Opt)</em></span>
+          <div class="row" style="margin-top:6px">
+            <span class="btn">Copy</span>
+            <span class="btn">Download</span>
+          </div>
+        </div>
+        <div class="wf-label">Send (replaces latest)</div>
+        <div class="input" style="min-height:42px">Paste text or link...</div>
+        <div class="row-between">
+          <span class="btn">Choose file</span>
+          <span class="btn btn-p">Send</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf-wrap">
+    <div class="wf-label">W2. Lists (OneNote-lite, flat 2-pane)</div>
+    <div class="web">
+      <div class="bar">
+        <span>ai-tools-d2d &nbsp; <span class="btn">Quick</span> <span class="btn btn-p">Lists</span></span>
+        <span class="live">&bull; Synced</span>
+      </div>
+      <div class="two-pane">
+        <div class="side">
+          <div class="row-between"><strong>Lists</strong><span class="btn">+</span></div>
+          <div class="sel">Shopping</div>
+          <div style="padding:2px 4px">Ideas</div>
+          <div style="padding:2px 4px">Tasks</div>
+        </div>
+        <div class="pane">
+          <div class="row-between">
+            <strong>Shopping</strong>
+            <span class="row"><span class="btn">Rename</span><span class="btn">Delete</span></span>
+          </div>
+          <div class="toast">Your change on &ldquo;Milk&rdquo; was overwritten by another device.</div>
+          <div class="item-row"><span>[x] Milk</span><span>[&times;]</span></div>
+          <div class="item-row"><span>[ ] Bread</span><span>[&times;]</span></div>
+          <div class="item-row"><span>Plain note line</span><span>[&times;]</span></div>
+          <div class="row" style="margin-top:auto">
+            <div class="input" style="flex:1">+ Add line...</div>
+            <span class="btn">[ ]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 3. REQUIREMENTS -->
+<h2>3. Requirements (Testable IDs)</h2>
+
+<h3>Functional Requirements</h3>
+<table>
+  <thead><tr><th style="width:74px">ID</th><th style="width:92px">Scope</th><th>Requirement (EARS style)</th></tr></thead>
+  <tbody>
+    <tr><td class="id">FR-1</td><td><span class="badge b-mvp">MVP</span></td><td>When the user sends text, a link, or a file from Android (app or OS Share sheet) or PC Web, the system shall store it as the <code>default</code> topic item, completely replacing the previous item (including removing any old file).</td></tr>
+    <tr><td class="id">FR-2</td><td><span class="badge b-mvp">MVP</span></td><td>When viewing <code>default</code> topic, the system shall show the latest item (unchanged if no new send occurred) with <strong>Copy</strong> (text/link) and <strong>Download</strong> (file) on both platforms, plus <strong>Share</strong> to other apps on Android.</td></tr>
+    <tr><td class="id">FR-3</td><td><span class="badge b-mvp">MVP</span></td><td>When the <code>default</code> topic changes, PC Web shall display the new item dynamically without reloading the page.</td></tr>
+    <tr><td class="id">FR-4</td><td><span class="badge b-opt">Opt</span></td><td>When new content arrives in <code>default</code> topic (ideally even when closed), Android shall show a notification; tapping it shall open the item with <strong>Copy</strong> / <strong>Download</strong> / <strong>Share</strong>.</td></tr>
+    <tr><td class="id">FR-5</td><td><span class="badge b-opt">Opt</span></td><td>If it adds minimal complexity (especially for Android Share), allow sending and receiving a <strong>file + text together</strong> in one <code>default</code> topic item.</td></tr>
+    <tr><td class="id">FR-6</td><td><span class="badge b-mvp">MVP</span></td><td>On Android and PC Web, the user shall create, rename, view, and delete flat lists (no hierarchy), and create, edit, toggle an optional checkbox on, and delete text lines inside a list.</td></tr>
+    <tr><td class="id">FR-7</td><td><span class="badge b-mvp">MVP</span></td><td>When lists are edited on multiple devices (online only), the system shall sync automatically across open devices: merge edits to different lines, apply last-write-wins for same-line edits or edit-vs-delete conflicts without prompting, and notify the user whose change was overwritten.</td></tr>
+    <tr><td class="id">FR-8</td><td><span class="badge b-mvp">MVP</span></td><td>When an external app/game sends text, a link, or a file via API with a valid write-only token, the system shall completely replace the <code>default</code> topic item (removing any old file); missing or invalid tokens shall be rejected (<code>401</code>/<code>403</code>).</td></tr>
+    <tr><td class="id">FR-9</td><td><span class="badge b-mvp">MVP</span></td><td>When an authorized client (e.g., Antigravity IDE) reads <code>default</code> topic via API using personal access, the system shall return the current item (including downloading any attached file); write-only tokens shall never be allowed to read items or access lists.</td></tr>
+    <tr><td class="id">FR-10</td><td><span class="badge b-mvp">MVP</span></td><td>All UI, API, and file-download endpoints shall require auth (rejecting unauthenticated/unauthorized calls with <code>401</code>/<code>403</code>): personal access grants full control, while external app/game tokens are strictly write-only to <code>default</code> topic.</td></tr>
+  </tbody>
+</table>
+
+<h3>Non-Functional Requirements</h3>
+<table>
+  <thead><tr><th style="width:74px">ID</th><th style="width:92px">Scope</th><th>Constraint</th></tr></thead>
+  <tbody>
+    <tr><td class="id">NFR-1</td><td><span class="badge b-mvp">MVP</span></td><td>Free hosting only (<code>$0/mo</code>; managed free tiers allowed). Prefer always-on tiers that do not pause after inactivity (per <a href="./VISION.md">VISION.md</a>).</td></tr>
+    <tr><td class="id">NFR-2</td><td><span class="badge b-mvp">MVP</span></td><td>Project code, libraries, and stack components must be open source.</td></tr>
+    <tr><td class="id">NFR-3</td><td><span class="badge b-mvp">MVP</span></td><td>PC Web must run in a standard browser on a corporate PC with no local installs.</td></tr>
+    <tr><td class="id">NFR-4</td><td><span class="badge b-mvp">MVP</span></td><td>Avoid manual Google setup (e.g., Google Cloud Console / OAuth configuration) if possible.</td></tr>
+    <tr><td class="id">NFR-5</td><td><span class="badge b-tbd">TBD</span></td><td>Max file size limit to be chosen by the architect based on free-tier limits; oversized uploads shall be rejected with a clear error.</td></tr>
+  </tbody>
+</table>
+
+<!-- 4. SCOPE & ARCHITECT HANDOFF -->
+<h2>4. Out of Scope, Post-MVP &amp; Architect Notes</h2>
+
+<div class="cols2">
+  <div class="card">
+    <h3 style="margin-top:0">Non-Goals (Out of Scope for MVP)</h3>
+    <ul class="tight">
+      <li>History / versioning for <code>default</code> topic or lists.</li>
+      <li>Persistent file/photo library (MVP files exist only in <code>default</code> topic).</li>
+      <li>Offline editing / queued sync for lists.</li>
+      <li>List hierarchy (notebooks, sections, folders, tags, rich text).</li>
+      <li>Multi-user accounts or sharing with other people.</li>
+      <li>iOS app (MVP targets <strong>Android + PC Web</strong>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Post-MVP <span class="badge b-later">Later</span></h3>
+    <ul class="tight">
+      <li><strong>Multiple topics</strong> beyond <code>default</code> (e.g., isolate app/game feedback from personal drops).</li>
+      <li><strong>Voice-to-text</strong> recording/dictation.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">Open Choices for Architect (<code>ARCHITECTURE.md</code>) <span class="badge b-tbd">TBD</span></h3>
+  <ul class="tight">
+    <li>Free always-on hosting/storage stack (<code>$0/mo</code>) and max file size (<code>NFR-5</code>).</li>
+    <li>Android client approach: reuse <a href="https://github.com/Rtfmnet/kill-p">kill-p</a> (public native Java/APK repo) vs. alternative (e.g., PWA).</li>
+    <li>Whether to include optional MVP items: background push notifications (<code>FR-4</code>) and combined text + file (<code>FR-5</code>).</li>
+    <li>Minimal personal auth flow (no manual Google setup) and live web update mechanism (e.g., SSE / WebSocket / polling).</li>
+  </ul>
+  <p style="font-size:0.78rem;color:#555;margin:8px 0 0">
+    Reference repos:
+    <a href="https://github.com/Rtfmnet/new-ai-experiments-spec-kit-notes">new-ai-experiments-spec-kit-notes</a> (private; prior free-hosting / corporate-PC notes experiment) &middot;
+    <a href="https://github.com/Rtfmnet/kill-p">kill-p</a> (public; native Android Java/APK starter reference).
+  </p>
+</div>
+
+</body>
+</html>

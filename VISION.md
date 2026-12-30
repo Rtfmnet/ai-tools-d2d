@@ -1,6 +1,6 @@
 # ai-tools-d2d (Device-to-Device) — Vision
 
-> **Status:** Early concept / exploration (no implementation yet).
+> **Version:** 1.0 · **Status:** Approved baseline (no implementation yet).
 
 ## 1. The Idea
 
@@ -15,25 +15,20 @@ A lightweight personal **device-to-device (D2D)** hub to share information (text
 
 ## 2. Target Use Cases
 
-1. **One-time info transfer:** Quickly pass a link, code, or short note to another device and remove it automatically after it is read.
+1. **Quick info transfer:** Easily pass a link, code, or short note between devices without cluttering long-term notes.
 2. **Synced notes & lists:** Keep editable notes and checklists (e.g., shopping list) synced across devices.
 3. **App-to-IDE feedback:** Let my own apps or games share feedback, logs, or screenshots with an IDE (such as Antigravity) via API.
-4. **File & photo sharing:** Send files or photos between devices — either as a one-time drop or saved under a topic *(potential feature)*.
+4. **File & photo sharing:** Send files or photos between devices — either as a quick drop or kept for later *(potential feature)*.
 
 ---
 
 ## 3. Unified Concept (Keeping Complexity Low)
 
-Instead of building four separate tools, every use case maps to one primitive: **Items** organized by optional **Topics**.
+Instead of building separate tools for each use case, everything runs through **one lightweight hub** accessible both from a simple UI and via API. Specific grouping, retention, and content formats are intentionally left for `requirements.html`.
 
-- **Topic:** Logical bucket (e.g., `inbox`, `shopping`, `game-feedback`, `photos`).
-- **Lifecycle mode:**
-  - `one_time` — removed automatically once read
-  - `persistent` — kept and editable until manually deleted or archived
-- **Content type:** plain text / markdown, checklist, file/photo attachment, or structured JSON data.
 - **Access control (2 levels):**
-  - **Personal access (for me):** Full access to read, edit, and delete across all topics on my devices and in Antigravity IDE.
-  - **Topic send tokens (for apps/games):** Write-only keys locked to a single topic — e.g., a game can only *send* to `game-feedback` and can never read or touch anything else.
+  - **Personal access (for me):** Full access to read, edit, and delete from my devices and tools (such as Antigravity IDE).
+  - **Limited send access (for apps/games):** Scoped write-only access so external apps or games can send data in without being able to read or touch personal info.
 
 ---
 
@@ -42,5 +37,5 @@ Instead of building four separate tools, every use case maps to one primitive: *
 **Yes.** The scope is a strong fit for a personal utility, provided three common failure modes are respected:
 
 1. **Mobile friction:** Sending text/photos from a phone must take 1–2 taps (e.g., PWA with Android Web Share Target), otherwise the tool won't get used.
-2. **Token isolation:** External apps/games must only ever embed a single-topic send token, never personal full-access credentials.
+2. **Token isolation:** External apps/games must only ever embed a scoped write-only send token, never personal full-access credentials.
 3. **Always-available reliability:** Avoid free hosting tiers that pause after inactivity; a personal drop-box needs to respond immediately even after weeks of silence.
