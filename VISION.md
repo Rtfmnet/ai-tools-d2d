@@ -4,7 +4,7 @@
 
 ## 1. The Idea
 
-A lightweight personal **device-to-device (D2D)** hub to share information (text, persistent lists/notes, files, photos, and app payloads) across my own devices (PC, mobile) as well as my tools (such as Antigravity IDE and my own apps/games).
+A lightweight personal **device-to-device (D2D)** hub to share information (text, persistent lists/notes, files, photos, and info posted or fetched via API) across my own devices (PC, mobile) as well as my tools (such as Antigravity IDE and my own apps/games).
 
 **Guiding rules:**
 - **Lean & high-value:** Single-user personal tool (`me` only). Keep the UI, backend, hosting cost, and ongoing maintenance deliberately small — while maximizing user experience and everyday value.
@@ -17,7 +17,7 @@ A lightweight personal **device-to-device (D2D)** hub to share information (text
 
 1. **One-time info transfer:** Quickly pass a link, code, or short note to another device and remove it automatically after it is read.
 2. **Synced notes & lists:** Keep editable notes and checklists (e.g., shopping list) synced across devices.
-3. **App-to-IDE feedback:** Let my own apps or games send feedback, logs, or screenshots directly to Antigravity IDE.
+3. **App-to-IDE feedback:** Let my own apps or games share feedback, logs, or screenshots with an IDE (such as Antigravity) via API.
 4. **File & photo sharing:** Send files or photos between devices — either as a one-time drop or saved under a topic *(potential feature)*.
 
 ---
@@ -30,7 +30,7 @@ Instead of building four separate tools, every use case maps to one primitive: *
 - **Lifecycle mode:**
   - `one_time` — removed automatically once read
   - `persistent` — kept and editable until manually deleted or archived
-- **Content type:** plain text / markdown, checklist, file/photo attachment, or structured JSON event.
+- **Content type:** plain text / markdown, checklist, file/photo attachment, or structured JSON data.
 - **Access control (2 levels):**
   - **Personal access (for me):** Full access to read, edit, and delete across all topics on my devices and in Antigravity IDE.
   - **Topic send tokens (for apps/games):** Write-only keys locked to a single topic — e.g., a game can only *send* to `game-feedback` and can never read or touch anything else.

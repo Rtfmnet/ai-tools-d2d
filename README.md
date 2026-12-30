@@ -1,5 +1,5 @@
 # ai-tools-d2d
 
-Personal device-to-device (D2D) hub for sharing text, lists, files/photos, and API events across mobile, PC, and Antigravity IDE.
+Personal device-to-device (D2D) hub for sharing text, lists, and files/photos — as well as posting and getting info via API — across my devices (PC, mobile) and tools (such as Antigravity IDE and personal apps/games).
 
-> **Status:** Early concept stage — see [VISION.md](./VISION.md) for the idea, use cases, feasibility notes, and candidate approaches.
+> **Status:** Early concept stage — see [VISION.md](./VISION.md) for the idea, target use cases, unified concept, and feasibility notes.
