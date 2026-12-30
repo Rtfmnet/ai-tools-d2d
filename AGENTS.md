@@ -17,6 +17,7 @@ Keep the process lean — no heavy frameworks (e.g., BMAD) or extra scaffolding.
 ## Working Rules
 
 - **Wait for approval:** Do not create the next phase's doc or start coding until the current phase is approved.
+- **Commit & push after each step:** Do not auto-commit or push mid-step. Once a step (or slice) is approved, commit and push it to create a clean start point for the next step.
 - **Keep docs short & separate:** Target ~1–2 pages per doc. Keep *what* (`REQUIREMENTS.md`) stack-agnostic and separate from *how* (`ARCHITECTURE.md`).
 - **Make requirements testable:** Use short IDs (`FR-1`, `NFR-1`, …) and clear acceptance criteria (EARS style works well: *When `<trigger>`, the system shall `<behavior>`.*).
 - **Guard against scope creep:** Include explicit Non-Goals / Out of Scope in specs.
@@ -24,4 +25,4 @@ Keep the process lean — no heavy frameworks (e.g., BMAD) or extra scaffolding.
 
 ## Public-Repo Safety
 
-This repository is **public**. Never commit or include real secrets, tokens, private URLs/hosts, or personal data in docs, code, tests, or examples. Never `git push` without explicit user approval.
+This repository is **public**. Never commit or include real secrets, tokens, private URLs/hosts, or personal data in docs, code, tests, or examples. Never `git push` unapproved work.
